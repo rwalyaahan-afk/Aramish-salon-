@@ -6,10 +6,12 @@ import { GallerySection } from './components/GallerySection';
 import { HeroSection } from './components/HeroSection';
 import { MyBookingsView } from './components/MyBookingsView';
 import { type ActiveView, Navbar } from './components/Navbar';
+import { ReviewsSection } from './components/ReviewsSection';
 import { StaffPortal } from './components/StaffPortal';
 import { ToastContainer } from './components/ToastContainer';
 import { useBookings } from './hooks/useBookings';
 import { useGallery } from './hooks/useGallery';
+import { useReviews } from './hooks/useReviews';
 import { useSalonSettings } from './hooks/useSalonSettings';
 import { reminderStore } from './store/reminderStore';
 import type { BookingRecord, ToastMessage } from './types/booking';
@@ -25,6 +27,7 @@ function isAdminRouteActive(): boolean {
 export default function App() {
   const bookings = useBookings();
   const galleryItems = useGallery();
+  const reviews = useReviews();
   const salonSettings = useSalonSettings();
 
   const [activeView, setActiveView] = useState<ActiveView>(() =>
@@ -178,6 +181,7 @@ export default function App() {
         <StaffPortal
           bookings={bookings}
           galleryItems={galleryItems}
+          reviews={reviews}
           salonSettings={salonSettings}
           onBackToHome={() => handleNavigateHomeSection('top')}
           onNotify={notify}
@@ -188,7 +192,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0D0D0D] text-[#F5F5F0]">
+    <div className="flex min-h-screen flex-col bg-[#0B0B0D] text-[#F4F4F6]">
       <Navbar
         activeView={activeView}
         onNavigateHomeSection={handleNavigateHomeSection}
@@ -199,6 +203,7 @@ export default function App() {
         {activeView === 'my-bookings' ? (
           <MyBookingsView
             bookings={bookings}
+            reviews={reviews}
             initialQuery={lookupSeedQuery}
             onBackToHome={() => handleNavigateHomeSection('booking')}
             onNotify={notify}
@@ -226,6 +231,10 @@ export default function App() {
               onToggleService={handleToggleService}
               onBookingConfirmed={handleBookingConfirmed}
               onNotify={notify}
+            />
+            <ReviewsSection
+              reviews={reviews}
+              onOpenMyBookings={() => handleOpenMyBookings()}
             />
             <GallerySection
               items={galleryItems}

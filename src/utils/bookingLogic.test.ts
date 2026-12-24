@@ -23,7 +23,7 @@ const SAMPLE_DATE = '2026-12-25';
 
 function makeBooking(overrides: Partial<BookingRecord>): BookingRecord {
   return {
-    bookingId: 'ARM-1041',
+    bookingId: 'FTB-1041',
     customerName: 'Daniyal Siddiqui',
     customerPhone: '0300-2419876',
     barberId: 'zain',
@@ -69,8 +69,8 @@ test('rangesOverlap detects partial overlap and permits back-to-back slots', () 
 
 test('findConflictingBooking ignores Cancelled bookings and matches overlapping duration', () => {
   const bookings: BookingRecord[] = [
-    makeBooking({ bookingId: 'ARM-1041', barberId: 'zain', timeSlot: '15:00', totalDuration: 60, status: 'Confirmed' }),
-    makeBooking({ bookingId: 'ARM-1042', barberId: 'zain', timeSlot: '17:00', totalDuration: 45, status: 'Cancelled' }),
+    makeBooking({ bookingId: 'FTB-1041', barberId: 'zain', timeSlot: '15:00', totalDuration: 60, status: 'Confirmed' }),
+    makeBooking({ bookingId: 'FTB-1042', barberId: 'zain', timeSlot: '17:00', totalDuration: 45, status: 'Cancelled' }),
   ];
 
   // 14:30 with 60m duration overlaps 15:00-16:00
@@ -88,8 +88,8 @@ test('findConflictingBooking ignores Cancelled bookings and matches overlapping 
 test('computeTimeSlotOptions disables past slots, booked slots, blocked slots, and closing overflows', () => {
   const now = new Date(2026, 11, 25, 13, 15); // 1:15 PM on 2026-12-25
   const bookings: BookingRecord[] = [
-    makeBooking({ bookingId: 'ARM-1041', barberId: 'zain', timeSlot: '15:00', totalDuration: 60, status: 'Confirmed' }),
-    makeBooking({ bookingId: 'ARM-1042', barberId: 'zain', timeSlot: '18:00', totalDuration: 30, status: 'Blocked' }),
+    makeBooking({ bookingId: 'FTB-1041', barberId: 'zain', timeSlot: '15:00', totalDuration: 60, status: 'Confirmed' }),
+    makeBooking({ bookingId: 'FTB-1042', barberId: 'zain', timeSlot: '18:00', totalDuration: 30, status: 'Blocked' }),
   ];
 
   const options = computeTimeSlotOptions(bookings, 'zain', SAMPLE_DATE, 45, now);
@@ -107,8 +107,8 @@ test('computeTimeSlotOptions disables past slots, booked slots, blocked slots, a
 
 test('resolveBarberForBooking assigns free barber for "any" and rejects when all taken', () => {
   const bookings: BookingRecord[] = [
-    makeBooking({ bookingId: 'ARM-1', barberId: 'zain', timeSlot: '15:00', totalDuration: 45 }),
-    makeBooking({ bookingId: 'ARM-2', barberId: 'hamza', timeSlot: '15:00', totalDuration: 45 }),
+    makeBooking({ bookingId: 'FTB-1', barberId: 'zain', timeSlot: '15:00', totalDuration: 45 }),
+    makeBooking({ bookingId: 'FTB-2', barberId: 'hamza', timeSlot: '15:00', totalDuration: 45 }),
   ];
 
   const anyRes = resolveBarberForBooking(bookings, 'any', SAMPLE_DATE, '15:00', 45);
@@ -116,7 +116,7 @@ test('resolveBarberForBooking assigns free barber for "any" and rejects when all
 
   const fullBookings = [
     ...bookings,
-    makeBooking({ bookingId: 'ARM-3', barberId: 'bilal', timeSlot: '15:00', totalDuration: 45 }),
+    makeBooking({ bookingId: 'FTB-3', barberId: 'bilal', timeSlot: '15:00', totalDuration: 45 }),
   ];
   const takenRes = resolveBarberForBooking(fullBookings, 'any', SAMPLE_DATE, '15:00', 45);
   assert.equal(takenRes.assignedBarberId, null);
@@ -133,10 +133,10 @@ test('isPastTimeSlot handles past dates, today, and future dates', () => {
 
 test('generateBookingId increments cleanly and avoids collisions', () => {
   const existing = [
-    makeBooking({ bookingId: 'ARM-1041' }),
-    makeBooking({ bookingId: 'ARM-1049' }),
+    makeBooking({ bookingId: 'FTB-1041' }),
+    makeBooking({ bookingId: 'FTB-1049' }),
   ];
-  assert.equal(generateBookingId(existing), 'ARM-1050');
+  assert.equal(generateBookingId(existing), 'FTB-1050');
 });
 
 test('Pakistan phone validation and formatting', () => {
@@ -149,28 +149,28 @@ test('Pakistan phone validation and formatting', () => {
 
 test('filterCustomerBookings matches by ID or phone and ignores Blocked records', () => {
   const bookings: BookingRecord[] = [
-    makeBooking({ bookingId: 'ARM-1041', customerPhone: '0300-2419876', status: 'Confirmed' }),
-    makeBooking({ bookingId: 'ARM-1042', customerPhone: 'Walk-in', status: 'Blocked' }),
+    makeBooking({ bookingId: 'FTB-1041', customerPhone: '0300-2419876', status: 'Confirmed' }),
+    makeBooking({ bookingId: 'FTB-1042', customerPhone: 'Walk-in', status: 'Blocked' }),
   ];
-  assert.equal(filterCustomerBookings(bookings, 'arm-1041').length, 1);
+  assert.equal(filterCustomerBookings(bookings, 'ftb-1041').length, 1);
   assert.equal(filterCustomerBookings(bookings, '03002419876').length, 1);
-  assert.equal(filterCustomerBookings(bookings, 'ARM-1042').length, 0);
+  assert.equal(filterCustomerBookings(bookings, 'FTB-1042').length, 0);
 });
 
 test('buildWhatsAppConfirmationUrl encodes booking details properly', () => {
-  const b = makeBooking({ bookingId: 'ARM-1055', customerName: 'Ali Raza', totalPrice: 2400 });
+  const b = makeBooking({ bookingId: 'FTB-1055', customerName: 'Ali Raza', totalPrice: 2400 });
   const url = buildWhatsAppConfirmationUrl(b, 'Zain', ['Signature Taper / Skin Fade']);
   assert.ok(url.startsWith('https://wa.me/'));
-  assert.ok(url.includes('ARM-1055'));
+  assert.ok(url.includes('FTB-1055'));
   assert.ok(url.includes(encodeURIComponent('PKR 2,400')));
 });
 
 test('calculateDashboardKPIs counts revenue and statuses accurately excluding cancelled & blocked', () => {
   const bookings: BookingRecord[] = [
-    makeBooking({ bookingId: 'ARM-1', totalPrice: 1500, status: 'Confirmed' }),
-    makeBooking({ bookingId: 'ARM-2', totalPrice: 2200, status: 'Completed' }),
-    makeBooking({ bookingId: 'ARM-3', totalPrice: 1200, status: 'Cancelled' }),
-    makeBooking({ bookingId: 'ARM-4', totalPrice: 0, status: 'Blocked' }),
+    makeBooking({ bookingId: 'FTB-1', totalPrice: 1500, status: 'Confirmed' }),
+    makeBooking({ bookingId: 'FTB-2', totalPrice: 2200, status: 'Completed' }),
+    makeBooking({ bookingId: 'FTB-3', totalPrice: 1200, status: 'Cancelled' }),
+    makeBooking({ bookingId: 'FTB-4', totalPrice: 0, status: 'Blocked' }),
   ];
   const kpis = calculateDashboardKPIs(bookings, SAMPLE_DATE);
   assert.equal(kpis.todaysBookings, 2);

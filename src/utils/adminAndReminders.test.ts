@@ -59,7 +59,7 @@ test('evaluatePinAttempt locks after 3 failed attempts for 30 seconds', () => {
 });
 
 const SAMPLE_BOOKING: BookingRecord = {
-  bookingId: 'ARM-2001',
+  bookingId: 'FTB-2001',
   customerName: 'Bilal Ahmed',
   customerPhone: '0321-5551234',
   barberId: 'zain',
@@ -106,6 +106,6 @@ test('findPendingAutoReminders skips already-sent entries and formats WhatsApp U
 test('buildWhatsAppReminderUrl encodes 1-hour reminder text with customer phone', () => {
   const url = buildWhatsAppReminderUrl(SAMPLE_BOOKING, 'Zain', ['Signature Taper / Skin Fade']);
   assert.ok(url.includes('https://wa.me/923215551234'));
-  assert.ok(url.includes('ARM-2001'));
+  assert.ok(url.includes('FTB-2001'));
   assert.ok(url.includes(encodeURIComponent('in 1 hour')));
 });

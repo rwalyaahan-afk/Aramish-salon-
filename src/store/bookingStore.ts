@@ -9,6 +9,7 @@ import type {
 import {
   calculateServicesTotals,
   findConflictingBooking,
+  formatDateISO,
   formatPakistanPhone,
   generateBookingId,
   isPastTimeSlot,
@@ -17,25 +18,76 @@ import {
   SLOT_TAKEN_ERROR,
 } from '../utils/bookingLogic';
 
-const STORAGE_KEY = 'aaramish_salon_bookings_v2';
+const STORAGE_KEY = 'fadetheblade_salon_bookings_v1';
+
+function pastDateISO(daysAgo: number): string {
+  const dt = new Date();
+  dt.setDate(dt.getDate() - daysAgo);
+  return formatDateISO(dt);
+}
 
 /**
- * Returns an empty list so every time slot starts open until a guest books
- * or an admin manually blocks a slot.
+ * Seeds 3 past Completed bookings to back the 3 verified client reviews.
+ * Because all 3 are on past dates, every slot for today and future dates starts completely open.
  */
 export function createSeedBookings(): BookingRecord[] {
-  return [];
+  const d3 = pastDateISO(3);
+  const d2 = pastDateISO(2);
+  const d1 = pastDateISO(1);
+
+  return [
+    {
+      bookingId: 'FTB-1001',
+      customerName: 'Ali Raza',
+      customerPhone: '0300-2418812',
+      barberId: 'zain',
+      serviceIds: ['svc-skin-fade'],
+      totalPrice: 1500,
+      totalDuration: 45,
+      date: d3,
+      timeSlot: '18:00',
+      status: 'Completed',
+      createdAt: `${d3}T12:30:00.000Z`,
+    },
+    {
+      bookingId: 'FTB-1002',
+      customerName: 'Hamza Tariq',
+      customerPhone: '0321-8841209',
+      barberId: 'hamza',
+      serviceIds: ['svc-ftb-signature'],
+      totalPrice: 2200,
+      totalDuration: 60,
+      date: d2,
+      timeSlot: '19:30',
+      status: 'Completed',
+      createdAt: `${d2}T14:00:00.000Z`,
+    },
+    {
+      bookingId: 'FTB-1003',
+      customerName: 'Saad Qureshi',
+      customerPhone: '0333-4190522',
+      barberId: 'bilal',
+      serviceIds: ['svc-textured-crop'],
+      totalPrice: 1600,
+      totalDuration: 45,
+      date: d1,
+      timeSlot: '16:00',
+      status: 'Completed',
+      createdAt: `${d1}T10:15:00.000Z`,
+    },
+  ];
 }
 
 function readFromStorage(): BookingRecord[] {
   if (typeof window === 'undefined' || !window.localStorage) {
-    return [];
+    return createSeedBookings();
   }
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
-      return [];
+      const seed = createSeedBookings();
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
     }
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
@@ -44,7 +96,7 @@ function readFromStorage(): BookingRecord[] {
   } catch {
     // Fallback cleanly if storage is blocked or corrupted
   }
-  return [];
+  return createSeedBookings();
 }
 
 function writeToStorage(records: BookingRecord[]): void {
@@ -86,7 +138,9 @@ function createLocalStorageRepository(): BookingRepository {
     },
     subscribe: (listener: () => void) => {
       listeners.add(listener);
-      return () => listeners.delete(listener);
+      return () => {
+        listeners.delete(listener);
+      };
     },
   };
 }
@@ -105,7 +159,7 @@ export function createBooking(input: CreateBookingInput): ActionResult<BookingRe
     return { ok: false, error: 'Please enter your full name.' };
   }
   if (!isValidPakistanPhone(input.customerPhone)) {
-    return { ok: false, error: 'Enter a valid Pakistan mobile number (e.g., 0300-1234567).' };
+    return { ok: false, error: 'Enter a valid Pakistan mobile number (e.g., 0307-2641125).' };
   }
   if (!input.serviceIds.length) {
     return { ok: false, error: 'Select at least one service to book.' };
@@ -201,7 +255,7 @@ export function blockWalkInSlot(input: BlockSlotInput): ActionResult<BookingReco
     date: input.date,
     timeSlot: input.timeSlot,
     status: 'Blocked',
-    notes: input.reason?.trim() || 'Manually blocked from Staff Portal',
+    notes: input.reason?.trim() || 'Manually blocked from Admin Portal',
     createdAt: new Date().toISOString(),
   };
 

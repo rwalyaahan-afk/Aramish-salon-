@@ -58,7 +58,7 @@ export function buildWhatsAppReminderMessage(
   return [
     `Assalam-o-Alaikum ${booking.customerName},`,
     ``,
-    `This is a reminder that your appointment at *AARAMISH MEN's SALON* (${SALON_INFO.shortLocation}) is coming up in 1 hour.`,
+    `This is a reminder that your appointment at *FADE THE BLADE — Men's Salon* (${SALON_INFO.shortLocation}) is coming up in 1 hour.`,
     ``,
     `Booking ID: *${booking.bookingId}*`,
     `Barber: ${barberName}`,

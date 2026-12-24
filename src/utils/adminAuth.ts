@@ -1,6 +1,6 @@
-export const ADMIN_PIN_STORAGE_KEY = 'aaramish_admin_pin';
-export const ADMIN_SESSION_KEY = 'aaramish_admin_session';
-export const ADMIN_LOCKOUT_KEY = 'aaramish_admin_lockout';
+export const ADMIN_PIN_STORAGE_KEY = 'fadetheblade_admin_pin';
+export const ADMIN_SESSION_KEY = 'fadetheblade_admin_session';
+export const ADMIN_LOCKOUT_KEY = 'fadetheblade_admin_lockout';
 
 export const DEFAULT_ADMIN_PIN = '1234';
 export const MAX_FAILED_ATTEMPTS = 3;
@@ -16,7 +16,7 @@ export interface LockoutState {
  * so the raw PIN string is never stored plainly in localStorage.
  */
 export function hashPin(pin: string): string {
-  const salted = `aaramish::v1::${pin.trim()}`;
+  const salted = `fadetheblade::v1::${pin.trim()}`;
   let h1 = 0xdeadbeef ^ salted.length;
   let h2 = 0x41c6ce57 ^ salted.length;
   for (let i = 0; i < salted.length; i++) {

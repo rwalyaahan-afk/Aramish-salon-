@@ -109,14 +109,14 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Add Photo Form */}
-      <div className="rounded-xl border border-[#F5F5F0]/10 bg-[#141414] p-6 lg:col-span-5">
-        <div className="flex items-center gap-2 text-[#C9A24B]">
+      <div className="rounded-xl border border-[#F4F4F6]/10 bg-[#141417] p-6 lg:col-span-5">
+        <div className="flex items-center gap-2 text-[#D97706]">
           <ImagePlus className="h-4 w-4" aria-hidden="true" />
-          <h1 className="font-display text-2xl font-semibold text-[#F5F5F0]">
+          <h1 className="font-display text-2xl font-semibold text-[#F4F4F6]">
             Add Gallery Photo
           </h1>
         </div>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#A6A298]">
+        <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">
           Upload cuts from your phone or paste an image URL. Published photos immediately appear in
           the public Lookbook.
         </p>
@@ -136,7 +136,7 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
               type="button"
               disabled={isProcessing}
               onClick={() => fileInputRef.current?.click()}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md border border-dashed border-[#C9A24B]/50 bg-[#0D0D0D] px-4 py-3 text-xs font-medium text-[#C9A24B] transition-colors hover:border-[#C9A24B] hover:bg-[#1C1912]"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md border border-dashed border-[#D97706]/50 bg-[#0B0B0D] px-4 py-3 text-xs font-medium text-[#D97706] transition-colors hover:border-[#D97706] hover:bg-[#1F160A]"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
               {isProcessing ? 'Processing photo...' : 'Upload Photo from Device'}
@@ -144,7 +144,7 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
           </div>
 
           <div>
-            <label htmlFor="gal-image-url" className="block text-xs text-[#D0CCC2]">
+            <label htmlFor="gal-image-url" className="block text-xs text-[#D4D4D8]">
               Or Paste Image URL
             </label>
             <input
@@ -153,12 +153,12 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
               placeholder="https://... (or upload above)"
               value={imageUrl.startsWith('data:') ? '' : imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
-              className="mt-1.5 min-h-[42px] w-full rounded-md border border-[#F5F5F0]/15 bg-[#0D0D0D] px-3 py-2 text-xs text-[#F5F5F0] placeholder-[#6E6A61] focus:border-[#C9A24B] focus:outline-none"
+              className="mt-1.5 min-h-[42px] w-full rounded-md border border-[#F4F4F6]/15 bg-[#0B0B0D] px-3 py-2 text-xs text-[#F4F4F6] placeholder-[#71717A] focus:border-[#D97706] focus:outline-none"
             />
           </div>
 
           {imageUrl && (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-[#F5F5F0]/10 bg-[#0D0D0D]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-[#F4F4F6]/10 bg-[#0B0B0D]">
               <img
                 src={imageUrl}
                 alt="Preview before publishing"
@@ -171,7 +171,7 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
                   setImageUrl('');
                   if (fileInputRef.current) fileInputRef.current.value = '';
                 }}
-                className="absolute right-2 top-2 rounded-md bg-[#0D0D0D]/85 px-2.5 py-1 text-[11px] font-medium text-[#E06C65] backdrop-blur-sm hover:bg-[#0D0D0D]"
+                className="absolute right-2 top-2 rounded-md bg-[#0B0B0D]/85 px-2.5 py-1 text-[11px] font-medium text-[#EF4444] backdrop-blur-sm hover:bg-[#0B0B0D]"
               >
                 Remove
               </button>
@@ -179,8 +179,8 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
           )}
 
           <div>
-            <label htmlFor="gal-title" className="block text-xs text-[#D0CCC2]">
-              Style Title <span className="text-[#C9A24B]">*</span>
+            <label htmlFor="gal-title" className="block text-xs text-[#D4D4D8]">
+              Style Title <span className="text-[#D97706]">*</span>
             </label>
             <input
               id="gal-title"
@@ -189,13 +189,13 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
               placeholder="e.g., Mid Drop Skin Fade"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="mt-1.5 min-h-[42px] w-full rounded-md border border-[#F5F5F0]/15 bg-[#0D0D0D] px-3 py-2 text-xs text-[#F5F5F0] placeholder-[#6E6A61] focus:border-[#C9A24B] focus:outline-none"
+              className="mt-1.5 min-h-[42px] w-full rounded-md border border-[#F4F4F6]/15 bg-[#0B0B0D] px-3 py-2 text-xs text-[#F4F4F6] placeholder-[#71717A] focus:border-[#D97706] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="gal-category" className="block text-xs text-[#D0CCC2]">
+              <label htmlFor="gal-category" className="block text-xs text-[#D4D4D8]">
                 Category
               </label>
               <input
@@ -204,18 +204,18 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
                 placeholder="Skin Fade"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-1.5 min-h-[42px] w-full rounded-md border border-[#F5F5F0]/15 bg-[#0D0D0D] px-3 py-2 text-xs text-[#F5F5F0] focus:border-[#C9A24B] focus:outline-none"
+                className="mt-1.5 min-h-[42px] w-full rounded-md border border-[#F4F4F6]/15 bg-[#0B0B0D] px-3 py-2 text-xs text-[#F4F4F6] focus:border-[#D97706] focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="gal-stylist" className="block text-xs text-[#D0CCC2]">
+              <label htmlFor="gal-stylist" className="block text-xs text-[#D4D4D8]">
                 Stylist
               </label>
               <select
                 id="gal-stylist"
                 value={stylist}
                 onChange={(e) => setStylist(e.target.value)}
-                className="mt-1.5 min-h-[42px] w-full rounded-md border border-[#F5F5F0]/15 bg-[#0D0D0D] px-3 py-2 text-xs text-[#F5F5F0] focus:border-[#C9A24B] focus:outline-none"
+                className="mt-1.5 min-h-[42px] w-full rounded-md border border-[#F4F4F6]/15 bg-[#0B0B0D] px-3 py-2 text-xs text-[#F4F4F6] focus:border-[#D97706] focus:outline-none"
               >
                 {BARBERS.map((b) => (
                   <option key={b.id} value={b.name}>
@@ -227,14 +227,14 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
           </div>
 
           <div>
-            <label htmlFor="gal-service" className="block text-xs text-[#D0CCC2]">
+            <label htmlFor="gal-service" className="block text-xs text-[#D4D4D8]">
               Linked Service
             </label>
             <select
               id="gal-service"
               value={serviceId}
               onChange={(e) => setServiceId(e.target.value)}
-              className="mt-1.5 min-h-[42px] w-full rounded-md border border-[#F5F5F0]/15 bg-[#0D0D0D] px-3 py-2 text-xs text-[#F5F5F0] focus:border-[#C9A24B] focus:outline-none"
+              className="mt-1.5 min-h-[42px] w-full rounded-md border border-[#F4F4F6]/15 bg-[#0B0B0D] px-3 py-2 text-xs text-[#F4F4F6] focus:border-[#D97706] focus:outline-none"
             >
               {SERVICES.map((svc) => (
                 <option key={svc.id} value={svc.id}>
@@ -245,7 +245,7 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
           </div>
 
           <div>
-            <label htmlFor="gal-caption" className="block text-xs text-[#D0CCC2]">
+            <label htmlFor="gal-caption" className="block text-xs text-[#D4D4D8]">
               Short Description (optional)
             </label>
             <textarea
@@ -254,19 +254,19 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
               placeholder="e.g., Clean taper blended with scissor texture on top."
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
-              className="mt-1.5 w-full rounded-md border border-[#F5F5F0]/15 bg-[#0D0D0D] px-3 py-2 text-xs text-[#F5F5F0] placeholder-[#6E6A61] focus:border-[#C9A24B] focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-[#F4F4F6]/15 bg-[#0B0B0D] px-3 py-2 text-xs text-[#F4F4F6] placeholder-[#71717A] focus:border-[#D97706] focus:outline-none"
             />
           </div>
 
           {uploadError && (
-            <p role="alert" className="text-xs font-medium text-[#E06C65]">
+            <p role="alert" className="text-xs font-medium text-[#EF4444]">
               {uploadError}
             </p>
           )}
 
           <button
             type="submit"
-            className="flex min-h-[46px] w-full items-center justify-center rounded-md bg-[#C9A24B] px-4 py-2.5 text-xs font-semibold text-[#0D0D0D] transition-colors hover:bg-[#D8B563]"
+            className="flex min-h-[46px] w-full items-center justify-center rounded-md bg-[#D97706] px-4 py-2.5 text-xs font-semibold text-[#0B0B0D] transition-colors hover:bg-[#F59E0B]"
           >
             Publish to Gallery
           </button>
@@ -276,7 +276,7 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
       {/* Published Gallery Grid */}
       <div className="lg:col-span-7">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display text-xl font-semibold text-[#F5F5F0]">
+          <h2 className="font-display text-xl font-semibold text-[#F4F4F6]">
             Published Photos ({items.length})
           </h2>
           {items.length > 0 && (
@@ -286,7 +286,7 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
                 galleryStore.clearAll();
                 onNotify('info', 'Gallery cleared.');
               }}
-              className="text-xs text-[#A6A298] hover:text-[#E06C65]"
+              className="text-xs text-[#A1A1AA] hover:text-[#EF4444]"
             >
               Clear All
             </button>
@@ -294,9 +294,9 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
         </div>
 
         {items.length === 0 ? (
-          <div className="mt-4 rounded-xl border border-dashed border-[#F5F5F0]/12 bg-[#141414] px-6 py-14 text-center">
-            <p className="text-sm font-medium text-[#F5F5F0]">Your public gallery is currently empty</p>
-            <p className="mt-1.5 text-xs text-[#A6A298]">
+          <div className="mt-4 rounded-xl border border-dashed border-[#F4F4F6]/12 bg-[#141417] px-6 py-14 text-center">
+            <p className="text-sm font-medium text-[#F4F4F6]">Your public gallery is currently empty</p>
+            <p className="mt-1.5 text-xs text-[#A1A1AA]">
               Upload your first cut photo on the left to showcase your work on the booking site.
             </p>
           </div>
@@ -305,9 +305,9 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
             {items.map((item) => (
               <article
                 key={item.id}
-                className="overflow-hidden rounded-xl border border-[#F5F5F0]/10 bg-[#141414]"
+                className="overflow-hidden rounded-xl border border-[#F4F4F6]/10 bg-[#141417]"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-[#0D0D0D]">
+                <div className="aspect-[4/3] overflow-hidden bg-[#0B0B0D]">
                   <img
                     src={item.imageUrl}
                     alt={item.title}
@@ -317,10 +317,10 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
                 </div>
                 <div className="flex items-start justify-between gap-3 p-4">
                   <div className="min-w-0">
-                    <p className="text-[11px] text-[#A6A298]">
+                    <p className="text-[11px] text-[#A1A1AA]">
                       {item.category} · By {item.stylist} · {item.durationLabel}
                     </p>
-                    <h3 className="mt-0.5 truncate text-sm font-semibold text-[#F5F5F0]">
+                    <h3 className="mt-0.5 truncate text-sm font-semibold text-[#F4F4F6]">
                       {item.title}
                     </h3>
                   </div>
@@ -328,7 +328,7 @@ export function GalleryManagerPanel({ items, onNotify }: GalleryManagerPanelProp
                     type="button"
                     onClick={() => handleDelete(item)}
                     aria-label={`Delete ${item.title}`}
-                    className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-md border border-[#E06C65]/35 text-[#E06C65] transition-colors hover:bg-[#E06C65]/10"
+                    className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-md border border-[#EF4444]/35 text-[#EF4444] transition-colors hover:bg-[#EF4444]/10"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>

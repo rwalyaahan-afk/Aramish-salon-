@@ -1,7 +1,7 @@
 import type { ReminderLogEntry } from '../utils/reminderLogic';
 
-const REMINDER_LOGS_KEY = 'aaramish_reminder_logs_v1';
-const REMINDER_ENABLED_KEY = 'aaramish_reminder_auto_enabled_v1';
+const REMINDER_LOGS_KEY = 'fadetheblade_reminder_logs_v1';
+const REMINDER_ENABLED_KEY = 'fadetheblade_reminder_auto_enabled_v1';
 
 function readLogs(): ReminderLogEntry[] {
   if (typeof window === 'undefined' || !window.localStorage) return [];

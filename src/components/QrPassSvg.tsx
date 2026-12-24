@@ -34,7 +34,7 @@ export function QrPassSvg({ value, size = 96 }: QrPassSvgProps) {
 
       if (f1 !== null || f2 !== null || f3 !== null) {
         if (f1 || f2 || f3) {
-          cells.push({ r, c, fill: '#C9A24B' });
+          cells.push({ r, c, fill: '#D97706' });
         }
         continue;
       }
@@ -46,7 +46,7 @@ export function QrPassSvg({ value, size = 96 }: QrPassSvgProps) {
 
       const bitSeed = (hash ^ Math.imul(r + 7, 374761393) ^ Math.imul(c + 13, 668265263)) >>> 0;
       if (bitSeed % 11 < 5) {
-        cells.push({ r, c, fill: '#F5F5F0' });
+        cells.push({ r, c, fill: '#F4F4F6' });
       }
     }
   }
@@ -58,7 +58,7 @@ export function QrPassSvg({ value, size = 96 }: QrPassSvgProps) {
       viewBox={`0 0 ${grid} ${grid}`}
       role="img"
       aria-label={`Pass code for booking ${value}`}
-      className="shrink-0 rounded-md border border-[#F5F5F0]/10 bg-[#0D0D0D] p-2"
+      className="shrink-0 rounded-md border border-[#F4F4F6]/10 bg-[#0B0B0D] p-2"
     >
       {cells.map((cell) => (
         <rect

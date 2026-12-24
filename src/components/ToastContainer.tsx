@@ -17,25 +17,25 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
       {toasts.map((toast) => {
         const icon =
           toast.type === 'success' ? (
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#C9A24B]" aria-hidden="true" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D97706]" aria-hidden="true" />
           ) : toast.type === 'error' ? (
-            <AlertCircle className="h-4 w-4 shrink-0 text-[#E06C65]" aria-hidden="true" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#F87171]" aria-hidden="true" />
           ) : (
-            <Info className="h-4 w-4 shrink-0 text-[#C9A24B]" aria-hidden="true" />
+            <Info className="h-4 w-4 shrink-0 text-[#D97706]" aria-hidden="true" />
           );
 
         const borderClass =
           toast.type === 'error'
-            ? 'border-[#E06C65]/45'
+            ? 'border-[#EF4444]/45'
             : toast.type === 'success'
-              ? 'border-[#C9A24B]/45'
-              : 'border-[#F5F5F0]/15';
+              ? 'border-[#D97706]/45'
+              : 'border-[#F4F4F6]/15';
 
         return (
           <div
             key={toast.id}
             role={toast.type === 'error' ? 'alert' : 'status'}
-            className={`pointer-events-auto flex w-full items-start gap-3 rounded-lg border ${borderClass} bg-[#161616]/95 px-4 py-3 text-sm text-[#F5F5F0] shadow-xl backdrop-blur-md`}
+            className={`pointer-events-auto flex w-full items-start gap-3 rounded-lg border ${borderClass} bg-[#141417]/95 px-4 py-3 text-sm text-[#F4F4F6] shadow-xl backdrop-blur-md`}
           >
             <div className="mt-0.5">{icon}</div>
             <p className="flex-1 leading-snug">{toast.message}</p>
@@ -43,7 +43,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
               type="button"
               onClick={() => onDismiss(toast.id)}
               aria-label="Dismiss notification"
-              className="rounded p-1 text-[#A6A298] transition-colors hover:text-[#F5F5F0] focus-visible:outline-2 focus-visible:outline-[#C9A24B]"
+              className="rounded p-1 text-[#A1A1AA] transition-colors hover:text-[#F4F4F6] focus-visible:outline-2 focus-visible:outline-[#D97706]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

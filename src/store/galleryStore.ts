@@ -1,6 +1,6 @@
 import type { GalleryItem } from '../types/booking';
 
-const GALLERY_STORAGE_KEY = 'aaramish_salon_gallery_v1';
+const GALLERY_STORAGE_KEY = 'fadetheblade_salon_gallery_v1';
 
 function readGallery(): GalleryItem[] {
   if (typeof window === 'undefined' || !window.localStorage) {
@@ -67,10 +67,10 @@ export const galleryStore = {
       id: `gal-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       title,
       category: input.category.trim() || 'Signature Cut',
-      stylist: input.stylist.trim() || 'Aaramish Team',
+      stylist: input.stylist.trim() || 'Fade The Blade Team',
       durationLabel: input.durationLabel.trim() || '45 min',
       imageUrl,
-      caption: input.caption.trim() || 'Crafted at Aaramish Men’s Salon, Block 5 Clifton.',
+      caption: input.caption.trim() || 'Crafted at Fade The Blade — Men’s Salon, Block 8 Clifton.',
       serviceId: input.serviceId || 'svc-skin-fade',
     };
 

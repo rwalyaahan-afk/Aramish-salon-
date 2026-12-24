@@ -1,20 +1,20 @@
 import type { Barber, GalleryItem, ServiceCategory, ServiceItem } from '../types/booking';
 
 export const SALON_INFO = {
-  brand: 'AARAMISH',
-  fullName: "AARAMISH MEN's SALON",
-  tagline: 'Crafted Cuts. Zero Wait.',
-  address: 'Shop 4, Ground Floor, Plot 12-C, Block 5, Clifton, Karachi, Pakistan',
-  shortLocation: 'Block 5, Clifton, Karachi',
-  hoursLabel: '11:00 AM – 11:00 PM Daily',
-  daysLabel: 'Monday – Sunday',
+  brand: 'FADE THE BLADE',
+  fullName: "Fade The Blade — Men's Salon",
+  tagline: 'Sharp Fades. Zero Wait.',
+  address: 'Block 8, Clifton (Behind PSO Building, Lilly Bridge Road), Near Teen Talwar, Karachi, Pakistan',
+  shortLocation: 'Block 8, Clifton, Near Teen Talwar, Karachi',
+  hoursLabel: 'Open Daily, 11:00 AM – 11:00 PM',
+  daysLabel: 'Open Daily',
   openHour: 11, // 11:00 AM
   closeHour: 23, // 11:00 PM
   slotStepMinutes: 30,
-  phoneDisplay: '+92 321 2849055',
-  whatsappNumber: '923212849055',
-  instagramHandle: '@aaramish.clifton',
-  instagramUrl: 'https://instagram.com/aaramish.clifton',
+  phoneDisplay: '0307-2641125',
+  whatsappNumber: '923072641125',
+  instagramHandle: '@fadetheblade.pk',
+  instagramUrl: 'https://instagram.com/fadetheblade.pk',
   staffPin: '1234',
 } as const;
 
@@ -104,8 +104,8 @@ export const SERVICES: ServiceItem[] = [
   },
   // Packages
   {
-    id: 'svc-aaramish-signature',
-    name: 'The Aaramish Signature',
+    id: 'svc-ftb-signature',
+    name: 'The Fade The Blade Signature',
     category: 'Packages',
     price: 2200,
     duration: 60,
@@ -151,7 +151,7 @@ export const BARBERS: Barber[] = [
   },
 ];
 
-export const HERO_IMAGE = '/src/assets/images/hero_aaramish_salon_1798099389927.jpg';
+export const HERO_IMAGE = '/src/assets/images/hero_fade_the_blade_1798102940300.jpg';
 
 export const GALLERY_ITEMS: GalleryItem[] = [];
 

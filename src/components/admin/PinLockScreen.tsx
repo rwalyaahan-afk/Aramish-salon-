@@ -111,24 +111,24 @@ export function PinLockScreen({ onUnlocked, onExitToCustomerApp }: PinLockScreen
   const displayError = isLocked ? `Too many attempts. Locked for ${lockSeconds}s` : errorMsg;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#090909] px-4 py-10 text-[#F5F5F0]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#08080A] px-4 py-10 text-[#F4F4F6]">
       <div className="w-full max-w-sm">
         <button
           type="button"
           onClick={onExitToCustomerApp}
-          className="mb-8 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium text-[#A6A298] transition-colors hover:text-[#F5F5F0]"
+          className="mb-8 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:text-[#F4F4F6]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Return to Booking Site
         </button>
 
-        <div className="rounded-2xl border border-[#F5F5F0]/10 bg-[#141414] p-7 shadow-2xl shadow-black/70">
+        <div className="rounded-2xl border border-[#F4F4F6]/10 bg-[#141417] p-7 shadow-2xl shadow-black/70">
           <div className="flex flex-col items-center text-center">
             <div
               className={`flex h-12 w-12 items-center justify-center rounded-full border ${
                 isLocked
-                  ? 'border-[#E06C65]/50 bg-[#E06C65]/10 text-[#E06C65]'
-                  : 'border-[#C9A24B]/40 bg-[#0D0D0D] text-[#C9A24B]'
+                  ? 'border-[#EF4444]/50 bg-[#EF4444]/10 text-[#F87171]'
+                  : 'border-[#D97706]/45 bg-[#0B0B0D] text-[#D97706]'
               }`}
             >
               {isLocked ? (
@@ -138,13 +138,13 @@ export function PinLockScreen({ onUnlocked, onExitToCustomerApp }: PinLockScreen
               )}
             </div>
 
-            <p className="font-display mt-4 text-lg font-semibold tracking-[0.14em] text-[#C9A24B]">
-              AARAMISH
+            <p className="font-display mt-4 text-xl font-bold tracking-[0.1em] text-[#D97706]">
+              FADE THE BLADE
             </p>
-            <h1 className="font-display mt-1 text-2xl font-semibold text-[#F5F5F0]">
-              Aaramish Staff Portal
+            <h1 className="font-display mt-1 text-2xl font-semibold text-[#F4F4F6]">
+              Fade The Blade Staff Portal
             </h1>
-            <p className="mt-1.5 text-xs text-[#A6A298]">Enter 4-Digit PIN</p>
+            <p className="mt-1.5 text-xs text-[#A1A1AA]">Enter 4-Digit PIN</p>
           </div>
 
           {/* Masked PIN indicator dots */}
@@ -160,10 +160,10 @@ export function PinLockScreen({ onUnlocked, onExitToCustomerApp }: PinLockScreen
                   key={idx}
                   className={`h-3.5 w-3.5 rounded-full border transition-all duration-150 ${
                     isLocked
-                      ? 'border-[#E06C65]/50 bg-[#E06C65]/20'
+                      ? 'border-[#EF4444]/50 bg-[#EF4444]/20'
                       : filled
-                        ? 'scale-110 border-[#C9A24B] bg-[#C9A24B]'
-                        : 'border-[#F5F5F0]/25 bg-transparent'
+                        ? 'scale-110 border-[#D97706] bg-[#D97706]'
+                        : 'border-[#F4F4F6]/25 bg-transparent'
                   }`}
                 />
               );
@@ -175,7 +175,7 @@ export function PinLockScreen({ onUnlocked, onExitToCustomerApp }: PinLockScreen
             {displayError && (
               <p
                 role="alert"
-                className="font-mono-tabular text-xs font-medium text-[#E06C65]"
+                className="font-mono-tabular text-xs font-medium text-[#F87171]"
               >
                 {displayError}
               </p>
@@ -190,7 +190,7 @@ export function PinLockScreen({ onUnlocked, onExitToCustomerApp }: PinLockScreen
                 type="button"
                 disabled={isLocked}
                 onClick={() => appendDigit(digit)}
-                className="font-mono-tabular flex h-14 items-center justify-center rounded-lg border border-[#F5F5F0]/10 bg-[#1B1B1B] text-xl font-medium text-[#F5F5F0] transition-colors hover:border-[#C9A24B]/55 hover:bg-[#222019] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-35"
+                className="font-mono-tabular flex h-14 items-center justify-center rounded-lg border border-[#F4F4F6]/10 bg-[#1B1B20] text-xl font-medium text-[#F4F4F6] transition-colors hover:border-[#D97706]/55 hover:bg-[#1F160A] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-35"
               >
                 {digit}
               </button>
@@ -200,7 +200,7 @@ export function PinLockScreen({ onUnlocked, onExitToCustomerApp }: PinLockScreen
               type="button"
               disabled={isLocked}
               onClick={handleClear}
-              className="flex h-14 items-center justify-center rounded-lg border border-[#F5F5F0]/8 bg-[#121212] text-xs font-medium text-[#A6A298] transition-colors hover:border-[#F5F5F0]/25 hover:text-[#F5F5F0] disabled:cursor-not-allowed disabled:opacity-35"
+              className="flex h-14 items-center justify-center rounded-lg border border-[#F4F4F6]/8 bg-[#111114] text-xs font-medium text-[#A1A1AA] transition-colors hover:border-[#F4F4F6]/25 hover:text-[#F4F4F6] disabled:cursor-not-allowed disabled:opacity-35"
             >
               Clear
             </button>
@@ -209,7 +209,7 @@ export function PinLockScreen({ onUnlocked, onExitToCustomerApp }: PinLockScreen
               type="button"
               disabled={isLocked}
               onClick={() => appendDigit('0')}
-              className="font-mono-tabular flex h-14 items-center justify-center rounded-lg border border-[#F5F5F0]/10 bg-[#1B1B1B] text-xl font-medium text-[#F5F5F0] transition-colors hover:border-[#C9A24B]/55 hover:bg-[#222019] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-35"
+              className="font-mono-tabular flex h-14 items-center justify-center rounded-lg border border-[#F4F4F6]/10 bg-[#1B1B20] text-xl font-medium text-[#F4F4F6] transition-colors hover:border-[#D97706]/55 hover:bg-[#1F160A] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-35"
             >
               0
             </button>
@@ -219,7 +219,7 @@ export function PinLockScreen({ onUnlocked, onExitToCustomerApp }: PinLockScreen
               disabled={isLocked}
               onClick={handleBackspace}
               aria-label="Backspace"
-              className="flex h-14 items-center justify-center rounded-lg border border-[#F5F5F0]/8 bg-[#121212] text-[#A6A298] transition-colors hover:border-[#F5F5F0]/25 hover:text-[#F5F5F0] disabled:cursor-not-allowed disabled:opacity-35"
+              className="flex h-14 items-center justify-center rounded-lg border border-[#F4F4F6]/8 bg-[#111114] text-[#A1A1AA] transition-colors hover:border-[#F4F4F6]/25 hover:text-[#F4F4F6] disabled:cursor-not-allowed disabled:opacity-35"
             >
               <Delete className="h-5 w-5" aria-hidden="true" />
             </button>

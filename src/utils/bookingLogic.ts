@@ -270,24 +270,24 @@ export function computeTimeSlotOptions(
 }
 
 /**
- * Generates a unique booking ID in the format ARM-XXXX.
+ * Generates a unique booking ID in the format FTB-XXXX.
  */
 export function generateBookingId(existingBookings: BookingRecord[]): string {
   const existingSet = new Set(existingBookings.map((b) => b.bookingId.toUpperCase()));
   // Derive deterministic sequential start above 1040 for clean readability
   let maxNum = 1040;
   for (const b of existingBookings) {
-    const match = b.bookingId.match(/^ARM-(\d+)$/i);
+    const match = b.bookingId.match(/^FTB-(\d+)$/i);
     if (match) {
       const num = Number(match[1]);
       if (num > maxNum) maxNum = num;
     }
   }
   let candidate = maxNum + 1;
-  while (existingSet.has(`ARM-${candidate}`)) {
+  while (existingSet.has(`FTB-${candidate}`)) {
     candidate += 1;
   }
-  return `ARM-${candidate}`;
+  return `FTB-${candidate}`;
 }
 
 export function normalizePhone(raw: string): string {
@@ -332,7 +332,7 @@ export function filterCustomerBookings(
       if (phoneDigits.length >= 6 && normalizePhone(b.customerPhone).includes(phoneDigits)) {
         return true;
       }
-      if (upperQuery.startsWith('ARM-') && b.bookingId.toUpperCase().includes(upperQuery)) {
+      if (upperQuery.startsWith('FTB-') && b.bookingId.toUpperCase().includes(upperQuery)) {
         return true;
       }
       return false;
@@ -349,7 +349,7 @@ export function buildWhatsAppConfirmationUrl(
   serviceNames: string[]
 ): string {
   const lines = [
-    `*AARAMISH MEN's SALON — Booking Confirmation*`,
+    `*FADE THE BLADE — Men's Salon | Booking Confirmation*`,
     ``,
     `Booking ID: *${booking.bookingId}*`,
     `Name: ${booking.customerName}`,

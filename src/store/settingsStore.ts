@@ -3,7 +3,7 @@ export interface SalonSettings {
   closedMessage: string;
 }
 
-const SETTINGS_STORAGE_KEY = 'aaramish_salon_settings_v1';
+const SETTINGS_STORAGE_KEY = 'fadetheblade_salon_settings_v1';
 
 const DEFAULT_SETTINGS: SalonSettings = {
   isShopClosed: false,
