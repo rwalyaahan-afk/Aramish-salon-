@@ -1,0 +1,6 @@
+{
+  "name": "Aaramish Men's Salon",
+  "description": "Luxury mobile-first appointment booking and salon management for Aaramish Men's Salon, Block 5, Clifton, Karachi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
